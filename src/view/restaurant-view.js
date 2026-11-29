@@ -3,20 +3,47 @@ const restaurantRow = (restaurant) => {
     row.innerHTML = `<td>${restaurant.name}</td><td>${restaurant.address}</td>`;
     return row;
 }
-const restaurantModal = (restaurant, menu) => {
-    const {name, address, postalCode, city, phone, company} = restaurant;
+
+const menuCourse = ({name, price, diets}) => {
+    return `<p>${!name || name === "-" ? "Not available" : name} - ${!price || price === "-" ? "Not available" : price} - ${!diets || diets === "-" ? "Not available" : diets}</p>`;
+}
+
+const dailyMenuHTML = (menu) => {
     const {courses} = menu;
-    let menuHtml = "";
-    courses.forEach(({name, price, diets}) => {
-        menuHtml += `<p>${name} - ${price} - ${diets}</p>`;
+    let html = "";
+    courses.forEach((course) => {
+        html += menuCourse(course);
     });
+    return html
+}
+
+const weeklyMenuHTML = (menu) => {
+    const {days} = menu;
+    let html = "";
+    days.forEach(({date, courses}) => {
+        html += `<h4>${date}</h4>`;
+        courses.forEach((course) => {
+            html += menuCourse(course);
+        });
+    });
+    return html;
+}
+
+const restaurantModal = (restaurant, menu, menuType = "daily") => {
+    const {name, address, postalCode, city, phone, company} = restaurant;
+    let menuHtml  = menuType === "weekly" ? weeklyMenuHTML(menu) : dailyMenuHTML(menu);
+    const menuTitle = menuType === "weekly" ? "This week's menu:" : "Today's menu:";
     return `<h2>${!name || name === "-" ? "Not available" : name}</h2>
   <p>Address: ${!address || address === "-" ? "Not available" : address}</p>
   <p>Postal code: ${!postalCode || postalCode === "-" ? "Not available" : postalCode}</p>
   <p>City: ${!city || city === "-" ? "Not available" : city}</p>
   <p>Phone: ${!phone || phone === "-" ? "Not available" : phone}</p>
   <p>Company: ${!company || company === "-" ? "Not available" : company}</p>
-  <h3>Today's menu:</h3>
+  <h3>${menuTitle}</h3>
+  <div class="menu-tabs">
+    <button class="menu-tab${menuType === "daily" ? " active" : ""}" data-menu="daily">Daily</button>
+    <button class="menu-tab${menuType === "weekly" ? " active" : ""}" data-menu="weekly">Weekly</button>
+  </div>
   ${menuHtml || "<p>No menu available today.</p>"}`;
 }
 export {restaurantRow, restaurantModal};

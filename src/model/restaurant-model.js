@@ -5,8 +5,12 @@ const fetchRestaurants = async () => {
     return await fetchData(`${baseUrl}/restaurants`);
 }
 
-const getMenu = async (restaurant) => {
+const getDailyMenu = async (restaurant) => {
     return fetchData(`${baseUrl}/restaurants/daily/${restaurant._id}/en`);
 }
 
-export {fetchRestaurants, getMenu};
+const getWeeklyMenu = async (restaurant) => {
+    return fetchData(`${baseUrl}/restaurants/weekly/${restaurant._id}/en`);
+}
+
+export {fetchRestaurants, getDailyMenu, getWeeklyMenu};
