@@ -67,5 +67,31 @@ table {
 }
 
 .active {
-    background-color: #2a9200;
+    background-color: #05df72;
+}
+
+.active:hover {
+    background-color: #00c950;
+}
+
+.inactive {
+    background-color: #53eafd;
+}
+
+.inactive:hover {
+    background-color: #00d3f2
+}
+
+.menu-tab {
+    padding: 14px 28px;
+    margin-left: 10px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+}
+
+
+
+.menu-tab:focus {
+    outline: none;
 }

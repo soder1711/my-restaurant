@@ -41,8 +41,8 @@ const restaurantModal = (restaurant, menu, menuType = "daily") => {
   <p>Company: ${!company || company === "-" ? "Not available" : company}</p>
   <h3>${menuTitle}</h3>
   <div class="menu-tabs">
-    <button class="menu-tab${menuType === "daily" ? " active" : ""}" data-menu="daily">Daily</button>
-    <button class="menu-tab${menuType === "weekly" ? " active" : ""}" data-menu="weekly">Weekly</button>
+    <button class="menu-tab${menuType === "daily" ? " active" : " inactive"}" data-menu="daily">Daily</button>
+    <button class="menu-tab${menuType === "weekly" ? " active" : " inactive"}" data-menu="weekly">Weekly</button>
   </div>
   ${menuHtml || "<p>No menu available today.</p>"}`;
 }
