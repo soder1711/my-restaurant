@@ -1,7 +1,5 @@
-// your code here
-import {restaurantRow, restaurantModal} from "./components.js";
-import {baseUrl} from "./variables.js";
-import {fetchData} from "./utils.js";
+import {restaurantRow, restaurantModal} from "../view/restaurant-view.js";
+import {fetchRestaurants, getMenu} from "../model/restaurant-model.js";
 
 const table = document.querySelector("table");
 const dialog = document.querySelector("dialog");
@@ -9,18 +7,14 @@ const dialog = document.querySelector("dialog");
 let restaurants = [];
 let displayedRows = [];
 
-const getMenu = async (restaurant) => {
-    return fetchData(`${baseUrl}/restaurants/daily/${restaurant._id}/en`);
-}
 const getRestaurants = async () => {
-    restaurants = await fetchData(`${baseUrl}/restaurants`);
+    restaurants = await fetchRestaurants();
     const sortedRestaurants = restaurants.sort((a, b) => a.name.localeCompare(b.name));
     for (let restaurant of sortedRestaurants) {
         const row = restaurantRow(restaurant);
         table.appendChild(row);
         displayedRows.push(row);
-        const name = row.querySelector("td");
-        name.addEventListener("click", () => {
+        row.addEventListener("click", () => {
             openRestaurant(restaurant, row);
         });
     }
@@ -62,8 +56,6 @@ const renderTable = (company = "all") => {
             return row;
         });
 };
-
-
 
 const filterButtons = document.querySelectorAll(".filter-btn");
 filterButtons.forEach(button => {
