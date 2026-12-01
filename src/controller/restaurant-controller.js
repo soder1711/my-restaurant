@@ -3,11 +3,20 @@ import {fetchRestaurants, getDailyMenu, getWeeklyMenu} from "../model/restaurant
 
 const table = document.querySelector("table");
 const dialog = document.querySelector("dialog");
+const cityFilter = document.querySelector("#city-filter");
+const favoritesButton = document.querySelector("#favorites-btn");
+const emptyMessage = document.querySelector("#empty-message");
 
 let restaurants = [];
 let displayedRows = [];
 
 let favorites = new Set(JSON.parse(localStorage.getItem("favorites") || "[]"));
+
+const filterState = {
+    company: "all",
+    city: "all",
+    favoritesOnly: false,
+};
 
 const saveFavorites = () => {
     localStorage.setItem("favorites", JSON.stringify([...favorites]));
@@ -20,7 +29,22 @@ const toggleFavorite = (restaurant, row) => {
         favorites.add(restaurant._id);
     }
     saveFavorites();
+    if (filterState.favoritesOnly) {
+        renderTable();
+    }
     row.classList.toggle("favorite");
+}
+
+const populateCityFilter = () => {
+    const cities = [...new Set(restaurants.map((restaurant) => restaurant.city))]
+        .filter((city) => city && city !== "-")
+        .sort((a, b) => a.localeCompare(b));
+    cities.forEach((city) => {
+        const option = document.createElement("option");
+        option.value = city;
+        option.textContent = city;
+        cityFilter.appendChild(option);
+    });
 }
 
 const createRow = (restaurant) => {
@@ -38,12 +62,9 @@ const createRow = (restaurant) => {
 
 const getRestaurants = async () => {
     restaurants = await fetchRestaurants();
-    const sortedRestaurants = restaurants.sort((a, b) => a.name.localeCompare(b.name));
-    for (let restaurant of sortedRestaurants) {
-        const row = createRow(restaurant);
-        table.appendChild(row);
-        displayedRows.push(row);
-    }
+    restaurants.sort((a, b) => a.name.localeCompare(b.name));
+    populateCityFilter();
+    renderTable();
 }
 
 const renderMenu = async (restaurant, menuType) => {
@@ -79,25 +100,40 @@ const openRestaurant = async (restaurant, row) => {
     dialog.showModal();
 }
 
-const renderTable = (company = "all") => {
+const renderTable = () => {
     displayedRows.forEach((row) => row.remove());
+    const {company, city, favoritesOnly} = filterState;
     displayedRows = restaurants
         .filter((restaurant) => company === "all" || restaurant.company?.toLowerCase() === company)
+        .filter((restaurant) => city === "all" || restaurant.city === city)
+        .filter((restaurant) => !favoritesOnly || favorites.has(restaurant._id))
         .map((restaurant) => {
             const row = createRow(restaurant);
             table.appendChild(row);
             return row;
         });
-};
+    emptyMessage.hidden = displayedRows.length > 0;
+}
 
 const filterButtons = document.querySelectorAll(".filter-btn");
 filterButtons.forEach(button => {
-    button.addEventListener("click", async() => {
-        const selected = document.querySelectorAll(".active-filter");
-        selected.forEach(element => element.classList.remove("active-filter"));
+    button.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active-filter"));
         button.classList.add("active-filter");
-        renderTable(button.dataset.company);
+        filterState.company = button.dataset.company;
+        renderTable();
     });
+});
+
+favoritesButton.addEventListener("click", () => {
+    filterState.favoritesOnly = !filterState.favoritesOnly;
+    favoritesButton.classList.toggle("active-filter", filterState.favoritesOnly);
+    renderTable();
+});
+
+cityFilter.addEventListener("change", () => {
+    filterState.city = cityFilter.value;
+    renderTable();
 });
 
 getRestaurants();

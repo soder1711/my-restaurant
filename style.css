@@ -45,14 +45,55 @@ table {
 .filters * {
     padding: 14px 28px;
     margin-left: 10px;
-    background-color: #3BB143;
+    background-color: #e8f5ea;
     border-radius: 24px;
     border: none;
     cursor: pointer;
 }
 
 .filters *:hover {
-    background-color: #2a9200
+    background-color: #d4ecd8;
+}
+
+.filters .active-filter {
+    background-color: #3BB143;
+    color: #fff;
+}
+
+.filters .active-filter:hover {
+    background-color: #2a9200;
+}
+
+#city-filter {
+    padding: 14px 14px;
+    margin-left: 100px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+#city-filter:focus {
+    outline: none;
+}
+
+#empty-message {
+    text-align: center;
+    color: #666;
+}
+
+#favorites-btn {
+    margin-left: 350px;
+}
+
+#favorites-btn:hover {
+    background-color: #d4ecd8;
+}
+
+#favorites-btn.active-filter {
+    background-color: #3BB143;
+    color: #fff;
+    border: none;
 }
 
 .topbar {
