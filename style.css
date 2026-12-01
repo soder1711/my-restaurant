@@ -97,3 +97,21 @@ table {
 table {
     margin-top: 20px;
 }
+
+.favorite-btn {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    line-height: 1;
+    color: #b0b0b0;
+    padding: 3px 7px;
+    cursor: pointer;
+}
+
+tr.favorite .favorite-btn {
+    color: red;
+}
+
+.favorite-btn:hover {
+    transform: scale(1.15);
+}

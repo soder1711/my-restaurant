@@ -1,6 +1,6 @@
 const restaurantRow = (restaurant) => {
     const row = document.createElement("tr");
-    row.innerHTML = `<td>${restaurant.name}</td><td>${restaurant.address}</td>`;
+    row.innerHTML = `<td>${restaurant.name}</td><td>${restaurant.address}</td><td><button class="favorite-btn" aria-label="Toggle favorite">♥</button></td>`;
     return row;
 }
 

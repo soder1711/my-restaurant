@@ -7,16 +7,42 @@ const dialog = document.querySelector("dialog");
 let restaurants = [];
 let displayedRows = [];
 
+let favorites = new Set(JSON.parse(localStorage.getItem("favorites") || "[]"));
+
+const saveFavorites = () => {
+    localStorage.setItem("favorites", JSON.stringify([...favorites]));
+}
+
+const toggleFavorite = (restaurant, row) => {
+    if (favorites.has(restaurant._id)) {
+        favorites.delete(restaurant._id);
+    } else {
+        favorites.add(restaurant._id);
+    }
+    saveFavorites();
+    row.classList.toggle("favorite");
+}
+
+const createRow = (restaurant) => {
+    const row = restaurantRow(restaurant);
+    if (favorites.has(restaurant._id)) {
+        row.classList.add("favorite");
+    }
+    row.querySelector(".favorite-btn").addEventListener("click", (event) => {
+        event.stopPropagation();
+        toggleFavorite(restaurant, row);
+    });
+    row.addEventListener("click", () => openRestaurant(restaurant, row));
+    return row;
+}
+
 const getRestaurants = async () => {
     restaurants = await fetchRestaurants();
     const sortedRestaurants = restaurants.sort((a, b) => a.name.localeCompare(b.name));
     for (let restaurant of sortedRestaurants) {
-        const row = restaurantRow(restaurant);
+        const row = createRow(restaurant);
         table.appendChild(row);
         displayedRows.push(row);
-        row.addEventListener("click", () => {
-            openRestaurant(restaurant, row);
-        });
     }
 }
 
@@ -58,8 +84,7 @@ const renderTable = (company = "all") => {
     displayedRows = restaurants
         .filter((restaurant) => company === "all" || restaurant.company?.toLowerCase() === company)
         .map((restaurant) => {
-            const row = restaurantRow(restaurant);
-            row.addEventListener("click", () => openRestaurant(restaurant, row));
+            const row = createRow(restaurant);
             table.appendChild(row);
             return row;
         });
