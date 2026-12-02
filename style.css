@@ -84,15 +84,17 @@ table {
 
 #favorites-btn {
     margin-left: 350px;
+    background-color: #ffa1ad;
+    cursor: pointer;
+    border: none;
 }
 
 #favorites-btn:hover {
-    background-color: #d4ecd8;
+    background-color: #ff637e;
 }
 
 #favorites-btn.active-filter {
-    background-color: #3BB143;
-    color: #fff;
+    background-color: #7bf1a8;
     border: none;
 }
 
@@ -155,4 +157,11 @@ tr.favorite .favorite-btn {
 
 .favorite-btn:hover {
     transform: scale(1.15);
+}
+
+#map {
+    height: 400px;
+    width: min(90vw, 800px);
+    margin: 20px auto 0;
+    border-radius: 8px;
 }

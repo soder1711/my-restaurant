@@ -7,6 +7,12 @@
     <title>Document</title>
     <link rel="stylesheet" href="style.css">
     <script type="module" src="./src/index.js" defer></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+          crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+            crossorigin=""></script>
 </head>
 
 <body>
@@ -18,11 +24,13 @@
         <button class="filter-btn" data-company="compass group">Compass</button>
     </div>
 </div>
+<div id="map"></div>
 <button id="favorites-btn">♥ Favorites</button>
 <select id="city-filter">
     <option value="all">All cities</option>
 </select>
 <table>
+    <p id="empty-message" hidden>No restaurants match the selected filters.</p>
     <tr>
         <th>Name</th>
         <th>Address</th>
@@ -34,7 +42,6 @@
 <dialog>
     <!-- add src info here when src is clicked -->
 </dialog>
-<p id="empty-message" hidden>No restaurants match the selected filters.</p>
 </body>
 
 </html>

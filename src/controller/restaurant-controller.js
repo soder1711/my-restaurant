@@ -1,5 +1,6 @@
 import {restaurantRow, restaurantModal} from "../view/restaurant-view.js";
 import {fetchRestaurants, getDailyMenu, getWeeklyMenu} from "../model/restaurant-model.js";
+import {initMap, renderMapMarkers, setUserPosition} from "../view/map-view.js";
 
 const table = document.querySelector("table");
 const dialog = document.querySelector("dialog");
@@ -65,6 +66,7 @@ const getRestaurants = async () => {
     restaurants.sort((a, b) => a.name.localeCompare(b.name));
     populateCityFilter();
     renderTable();
+    locateUser();
 }
 
 const renderMenu = async (restaurant, menuType) => {
@@ -100,19 +102,24 @@ const openRestaurant = async (restaurant, row) => {
     dialog.showModal();
 }
 
-const renderTable = () => {
-    displayedRows.forEach((row) => row.remove());
+const getFilteredRestaurants = () => {
     const {company, city, favoritesOnly} = filterState;
-    displayedRows = restaurants
+    return restaurants
         .filter((restaurant) => company === "all" || restaurant.company?.toLowerCase() === company)
         .filter((restaurant) => city === "all" || restaurant.city === city)
-        .filter((restaurant) => !favoritesOnly || favorites.has(restaurant._id))
-        .map((restaurant) => {
-            const row = createRow(restaurant);
-            table.appendChild(row);
-            return row;
-        });
+        .filter((restaurant) => !favoritesOnly || favorites.has(restaurant._id));
+}
+
+const renderTable = () => {
+    displayedRows.forEach((row) => row.remove());
+    const filtered = getFilteredRestaurants();
+    displayedRows = filtered.map((restaurant) => {
+        const row = createRow(restaurant);
+        table.appendChild(row);
+        return row;
+    });
     emptyMessage.hidden = displayedRows.length > 0;
+    renderMapMarkers(filtered);
 }
 
 const filterButtons = document.querySelectorAll(".filter-btn");
@@ -136,4 +143,17 @@ cityFilter.addEventListener("change", () => {
     renderTable();
 });
 
+const locateUser = () => {
+    if (!navigator.geolocation) {
+        return;
+    }
+    navigator.geolocation.getCurrentPosition((position) => {
+        setUserPosition(position.coords);
+        renderMapMarkers(getFilteredRestaurants());
+    }, (error) => {
+        console.error("locateUser:", error.message);
+    });
+}
+
+initMap();
 getRestaurants();
